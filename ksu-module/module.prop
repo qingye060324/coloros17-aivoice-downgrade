@@ -1,0 +1,6 @@
+id=aivoice_16310
+name=AI 语音摘记 16.3.10 降级模块
+version=16.3.10
+versionCode=1603010
+author=qingye060324
+description=Systemlessly replaces ColorAccessibilityAssistant 17.x with 16.3.10 in /product/priv-app with privapp-permissions allowlist

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <privapp-permissions package="com.coloros.accessibilityassistant">
+        <permission name="android.permission.CAPTURE_AUDIO_OUTPUT" />
+        <permission name="android.permission.CAPTURE_VOICE_COMMUNICATION_OUTPUT" />
+        <permission name="android.permission.MODIFY_AUDIO_ROUTING" />
+        <permission name="android.permission.MODIFY_PHONE_STATE" />
+        <permission name="android.permission.REAL_GET_TASKS" />
+        <permission name="android.permission.SCHEDULE_EXACT_ALARM" />
+        <permission name="android.permission.STATUS_BAR" />
+        <permission name="com.oplus.permission.safe.AI_APP" />
+        <permission name="com.oplus.permission.safe.APP_MANAGER" />
+        <permission name="com.oplus.permission.safe.ASSISTANT" />
+        <permission name="com.oplus.permission.safe.LOG" />
+        <permission name="com.oplus.permission.safe.MEDIA" />
+        <permission name="com.oplus.permission.safe.PHONE" />
+        <permission name="com.oplus.permission.safe.POWER" />
+        <permission name="com.oplus.permission.safe.PROTECT" />
+        <permission name="com.oplus.permission.safe.READ_COMMON" />
+        <permission name="com.oplus.permission.safe.SETTINGS" />
+        <permission name="com.oplus.permission.safe.SETTINGS_SEARCH" />
+        <permission name="com.oplus.permission.safe.WINDOW" />
+        <permission name="com.oppo.permission.safe.AI_APP" />
+        <permission name="com.oppo.permission.safe.APP_MANAGER" />
+        <permission name="com.oppo.permission.safe.ASSISTANT" />
+        <permission name="com.oppo.permission.safe.LOG" />
+        <permission name="com.oppo.permission.safe.MEDIA" />
+        <permission name="com.oppo.permission.safe.PHONE" />
+        <permission name="com.oppo.permission.safe.PROTECT" />
+        <permission name="com.oppo.permission.safe.READ_COMMON" />
+        <permission name="com.oppo.permission.safe.SETTINGS" />
+        <permission name="com.oppo.permission.safe.SETTINGS_SEARCH" />
+        <permission name="oplus.permission.settings.RECOVERY_SETTINGS" />
+    </privapp-permissions>
+</permissions>
