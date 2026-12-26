@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build script for the com.antigravity.aivoicesigfix LSPosed module."""
 
+import argparse
 import glob
 import os
 import shutil
@@ -77,6 +78,10 @@ def run(args):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Build com.antigravity.aivoicesigfix APK.")
+    parser.add_argument("--ks", help="Optional existing keystore path (password 'android', alias 'key0').")
+    args = parser.parse_args()
+
     java_bin = find_java_bin()
     sdk = find_sdk()
     bt = latest_subdir(os.path.join(sdk, "build-tools"))
@@ -142,13 +147,19 @@ def main():
     aligned_apk = os.path.join(BUILD, "aligned.apk")
     run([zipalign, "-f", "4", unsigned_apk, aligned_apk])
 
-    # 7. Sign with a local debug keystore (ignored by git)
-    ks = os.path.join(BUILD, "debug.jks")
-    run([
-        keytool, "-genkeypair", "-keystore", ks, "-storepass", "android",
-        "-alias", "key0", "-keypass", "android", "-keyalg", "RSA", "-keysize", "2048",
-        "-validity", "10000", "-dname", "CN=AiVoiceSigFix,O=Local,C=CN",
-    ])
+    # 7. Sign with provided keystore or create a local debug keystore
+    if args.ks:
+        ks = os.path.abspath(args.ks)
+        if not os.path.isfile(ks):
+            raise FileNotFoundError(f"Keystore not found: {ks}")
+    else:
+        ks = os.path.join(BUILD, "debug.jks")
+        run([
+            keytool, "-genkeypair", "-keystore", ks, "-storepass", "android",
+            "-alias", "key0", "-keypass", "android", "-keyalg", "RSA", "-keysize", "2048",
+            "-validity", "10000", "-dname", "CN=AiVoiceSigFix,O=Local,C=CN",
+        ])
+
     final_apk = os.path.join(BUILD, "aivoicesigfix.apk")
     run([
         apksigner, "sign", "--ks", ks, "--ks-pass", "pass:android",
